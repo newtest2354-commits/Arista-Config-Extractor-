@@ -1,7 +1,6 @@
+
 import os
 import re
-import json
-import base64
 import requests
 
 from pathlib import Path
@@ -29,7 +28,7 @@ SCHEME_PATTERN = re.compile(
     r"(vless|vmess|trojan|ss|hysteria2|hysteria)://"
 )
 
-TRAILING_CHARS = ".,;:!?،؛»\"'"
+TRAILING_CHARS = ".,;:!?،؛»\"')]}"
 
 SESSION = requests.Session()
 SESSION.headers.update({
@@ -56,157 +55,6 @@ def normalize_channel_url(value):
         return None
 
     return f"https://t.me/s/{match.group(1)}"
-
-
-def decode_base64(value):
-    value = value.strip()
-    value += "=" * (-len(value) % 4)
-
-    for decoder in (base64.urlsafe_b64decode, base64.b64decode):
-        try:
-            return decoder(value.encode()).decode("utf-8-sig")
-        except Exception:
-            pass
-
-    raise ValueError("Invalid Base64")
-
-
-def valid_host_port(host, port):
-    if not host or any(c.isspace() for c in host):
-        return False
-
-    try:
-        port = int(port)
-        return 1 <= port <= 65535
-    except (TypeError, ValueError):
-        return False
-
-
-def validate_vmess(link):
-    payload = link[len("vmess://"):].split("#", 1)[0]
-
-    try:
-        data = json.loads(decode_base64(payload))
-        host = data.get("add")
-        port = data.get("port")
-        user_id = data.get("id")
-
-        return bool(
-            host
-            and user_id
-            and valid_host_port(host, port)
-        )
-    except Exception:
-        return False
-
-
-def validate_ss(link):
-    payload = link[len("ss://"):]
-    payload = payload.split("#", 1)[0]
-
-    try:
-        parsed = urlsplit("ss://" + payload)
-
-        if parsed.hostname and parsed.port:
-            return valid_host_port(parsed.hostname, parsed.port)
-
-    except ValueError:
-        pass
-
-    encoded = payload.split("?", 1)[0]
-
-    if "@" in encoded:
-        encoded = encoded.rsplit("@", 1)[0]
-
-    try:
-        decoded = decode_base64(encoded)
-
-        if "@" not in decoded:
-            return False
-
-        credentials, server = decoded.rsplit("@", 1)
-        host, separator, port = server.rpartition(":")
-
-        return bool(
-            credentials
-            and separator
-            and valid_host_port(host.strip("[]"), port)
-        )
-    except Exception:
-        return False
-
-
-def validate_uri(link, scheme):
-    try:
-        parsed = urlsplit(link)
-
-        if parsed.scheme.lower() != scheme:
-            return False
-
-        host = parsed.hostname
-        port = parsed.port
-
-        if not host:
-            return False
-
-        if port is not None and not 1 <= port <= 65535:
-            return False
-
-        if scheme in ("vless", "trojan"):
-            return bool(parsed.username)
-
-        if scheme in ("hysteria", "hysteria2"):
-            return bool(
-                parsed.username
-                or parsed.password
-                or parsed.query
-            )
-
-        return True
-
-    except ValueError:
-        return False
-
-
-def validate_config(link, scheme):
-    if scheme == "vmess":
-        return validate_vmess(link)
-
-    if scheme == "ss":
-        return validate_ss(link)
-
-    return validate_uri(link, scheme)
-
-
-def extract_configs(text):
-    results = []
-
-    matches = list(SCHEME_PATTERN.finditer(text))
-
-    for index, match in enumerate(matches):
-        start = match.start()
-
-        if index + 1 < len(matches):
-            end = matches[index + 1].start()
-        else:
-            end = len(text)
-
-        candidate = text[start:end].strip()
-
-        candidate = re.split(
-            r"[\s<>\[\]{}|`]",
-            candidate,
-            maxsplit=1
-        )[0]
-
-        candidate = candidate.rstrip(TRAILING_CHARS)
-
-        scheme = match.group(1).lower()
-
-        if candidate and validate_config(candidate, scheme):
-            results.append((PROTOCOLS[scheme], candidate))
-
-    return results
 
 
 def get_channel_name(url):
@@ -250,10 +98,43 @@ def is_today_message(post):
         return False
 
     now = datetime.now(timezone.utc)
-
     age = now - post_time
 
     return timedelta(0) <= age <= timedelta(hours=24)
+
+
+def extract_configs(text):
+    results = []
+
+    if not text:
+        return results
+
+    matches = list(SCHEME_PATTERN.finditer(text))
+
+    for index, match in enumerate(matches):
+        start = match.start()
+
+        if index + 1 < len(matches):
+            end = matches[index + 1].start()
+        else:
+            end = len(text)
+
+        candidate = text[start:end].strip()
+
+        candidate = re.split(
+            r"[\s<>`\"“”]",
+            candidate,
+            maxsplit=1
+        )[0]
+
+        candidate = candidate.rstrip(TRAILING_CHARS)
+
+        scheme = match.group(1).lower()
+
+        if candidate:
+            results.append((PROTOCOLS[scheme], candidate))
+
+    return results
 
 
 def fetch_channel_page(url):
@@ -276,7 +157,8 @@ def extract_post_texts(soup):
         text_parts = []
 
         message_text = post.select_one(
-            ".tgme_widget_message_text"
+            ".tgme_widget_message_text, "
+            ".js-message_text"
         )
 
         if message_text:
@@ -287,8 +169,20 @@ def extract_post_texts(soup):
         for anchor in post.select("a[href]"):
             href = anchor.get("href", "").strip()
 
-            if SCHEME_PATTERN.match(href):
+            if SCHEME_PATTERN.search(href):
                 text_parts.append(href)
+
+            anchor_text = anchor.get_text(" ", strip=True)
+
+            if SCHEME_PATTERN.search(anchor_text):
+                text_parts.append(anchor_text)
+
+        for element in post.select("[data-text], [data-content]"):
+            for attribute in ("data-text", "data-content"):
+                value = element.get(attribute, "").strip()
+
+                if value and SCHEME_PATTERN.search(value):
+                    text_parts.append(value)
 
         if text_parts:
             posts.append("\n".join(text_parts))
@@ -296,16 +190,30 @@ def extract_post_texts(soup):
     return posts
 
 
+def get_post_ids(soup):
+    post_ids = []
+
+    elements = soup.select(
+        ".tgme_widget_message_wrap[data-post], "
+        ".tgme_widget_message[data-post]"
+    )
+
+    for element in elements:
+        value = element.get("data-post", "")
+        match = re.search(r"/(\d+)$", value)
+
+        if match:
+            post_ids.append(int(match.group(1)))
+
+    return post_ids
+
+
 def fetch_channel_configs(channel_url):
     all_configs = []
     before_id = None
     visited_oldest = set()
-    stop_scanning = False
 
     for page_number in range(MAX_PAGES):
-        if stop_scanning:
-            break
-
         page_url = channel_url
 
         if before_id:
@@ -317,25 +225,30 @@ def fetch_channel_configs(channel_url):
             print(f"[ERROR] {channel_url}: {exc}")
             break
 
-        posts = extract_post_texts(soup)
+        post_elements = soup.select(".tgme_widget_message_wrap")
 
-        if not posts:
+        if not post_elements:
+            print(
+                f"[INFO] {get_channel_name(channel_url)} "
+                f"| Page {page_number + 1} "
+                f"| No posts found"
+            )
             break
+
+        posts = extract_post_texts(soup)
 
         for post_text in posts:
             all_configs.extend(extract_configs(post_text))
 
-        post_ids = []
+        post_ids = get_post_ids(soup)
 
-        for element in soup.select(
-            ".tgme_widget_message_wrap[data-post], "
-            ".tgme_widget_message[data-post]"
-        ):
-            value = element.get("data-post", "")
-            match = re.search(r"/(\d+)$", value)
-
-            if match:
-                post_ids.append(int(match.group(1)))
+        print(
+            f"[INFO] {get_channel_name(channel_url)} "
+            f"| Page {page_number + 1} "
+            f"| Eligible Posts: {len(posts)} "
+            f"| Total Posts: {len(post_elements)} "
+            f"| Configs: {sum(1 for _ in all_configs)}"
+        )
 
         if not post_ids:
             break
@@ -347,12 +260,6 @@ def fetch_channel_configs(channel_url):
 
         visited_oldest.add(oldest_id)
         before_id = oldest_id
-
-        print(
-            f"[INFO] {get_channel_name(channel_url)} "
-            f"| Page {page_number + 1} "
-            f"| Posts: {len(posts)}"
-        )
 
     return all_configs
 

@@ -16,9 +16,9 @@ concurrency:
 
 jobs:
   extract:
-    name: Extract Telegram Configs
+    name: Extract and Publish Telegram Configs
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 45
 
     steps:
       - name: Checkout Repository
@@ -46,6 +46,13 @@ jobs:
           DEBUG: "true"
         run: |
           python main.py
+
+      - name: Publish Configs to Telegram
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+        run: |
+          python telegram_publisher.py
 
       - name: Commit and Push Output
         run: |

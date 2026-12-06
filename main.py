@@ -10,6 +10,15 @@ from urllib.parse import urljoin, urlparse, unquote
 from bs4 import BeautifulSoup
 from datetime import datetime, timezone, timedelta
 
+try:
+    from telethon.sync import TelegramClient
+    from telethon.sessions import StringSession
+    TELETHON_AVAILABLE = True
+except ImportError:
+    TelegramClient = None
+    StringSession = None
+    TELETHON_AVAILABLE = False
+
 
 CHANNELS = os.getenv("TELEGRAM_CHANNELS", "").splitlines()
 MAX_PAGES = max(1, int(os.getenv("MAX_PAGES", "5")))
@@ -17,6 +26,10 @@ REQUEST_TIMEOUT = 30
 DEBUG = os.getenv("DEBUG", "true").lower() in ("1", "true", "yes", "on")
 MAX_FILE_SIZE = 10 * 1024 * 1024
 MAX_ATTACHMENT_DEPTH = 3
+
+API_ID = os.getenv("TELEGRAM_API_ID", "").strip()
+API_HASH = os.getenv("TELEGRAM_API_HASH", "").strip()
+TELEGRAM_SESSION = os.getenv("TELEGRAM_SESSION", "").strip()
 
 OUTPUT_DIR = Path("output")
 
@@ -190,8 +203,10 @@ def is_direct_text_url(url, label=""):
         return (
             path.endswith(".txt")
             or ".txt" in filename
-            or "filename=" in parsed.query.lower()
-            and ".txt" in parsed.query.lower()
+            or (
+                "filename=" in parsed.query.lower()
+                and ".txt" in parsed.query.lower()
+            )
         )
 
     except (ValueError, AttributeError):
@@ -554,7 +569,6 @@ def extract_embedded_urls(soup, base_url):
 
         try:
             data = json.loads(content)
-
             serialized = json.dumps(data, ensure_ascii=False)
 
             for match in URL_PATTERN.findall(serialized):
@@ -590,6 +604,281 @@ def decode_text_content(content):
             continue
 
     return content.decode("utf-8", errors="replace")
+
+
+class TelegramMediaClient:
+
+    def __init__(self):
+        self.client = None
+        self.entities = {}
+
+    def connect(self):
+        if not TELETHON_AVAILABLE:
+            log(
+                "[MTProto ERROR] Telethon is not installed. "
+                "Add telethon to requirements.txt."
+            )
+            return False
+
+        if not API_ID or not API_HASH or not TELEGRAM_SESSION:
+            log(
+                "[MTProto ERROR] Missing Telegram credentials. "
+                "Check TELEGRAM_API_ID, TELEGRAM_API_HASH "
+                "and TELEGRAM_SESSION GitHub Secrets."
+            )
+            return False
+
+        try:
+            self.client = TelegramClient(
+                StringSession(TELEGRAM_SESSION),
+                int(API_ID),
+                API_HASH,
+                timeout=REQUEST_TIMEOUT,
+                connection_retries=3,
+                retry_delay=2
+            )
+
+            self.client.connect()
+
+            if not self.client.is_user_authorized():
+                log(
+                    "[MTProto ERROR] Session is not authorized. "
+                    "Generate a new TELEGRAM_SESSION."
+                )
+                self.disconnect()
+                return False
+
+            log("[MTProto] Telegram account authenticated successfully.")
+
+            return True
+
+        except Exception as exc:
+            log(
+                f"[MTProto ERROR] Connection failed "
+                f"| {type(exc).__name__}: {exc}"
+            )
+            self.disconnect()
+            return False
+
+    def get_entity(self, channel_name):
+        if channel_name in self.entities:
+            return self.entities[channel_name]
+
+        try:
+            entity = self.client.get_entity(channel_name)
+            self.entities[channel_name] = entity
+
+            debug(
+                f"[MTProto] Channel resolved "
+                f"| Username: {channel_name} "
+                f"| ID: {entity.id}"
+            )
+
+            return entity
+
+        except Exception as exc:
+            log(
+                f"[MTProto ERROR] Channel resolution failed "
+                f"| Channel: {channel_name} "
+                f"| {type(exc).__name__}: {exc}"
+            )
+            return None
+
+    def get_message(self, channel_name, message_id):
+        entity = self.get_entity(channel_name)
+
+        if entity is None:
+            return None
+
+        try:
+            message = self.client.get_messages(
+                entity,
+                ids=int(message_id)
+            )
+
+            if not message:
+                debug(
+                    f"[MTProto] Message not found "
+                    f"| Channel: {channel_name} "
+                    f"| ID: {message_id}"
+                )
+                return None
+
+            return message
+
+        except Exception as exc:
+            log(
+                f"[MTProto ERROR] Message retrieval failed "
+                f"| Channel: {channel_name} "
+                f"| ID: {message_id} "
+                f"| {type(exc).__name__}: {exc}"
+            )
+            return None
+
+    def get_message_content(self, message):
+        if not message:
+            return "", []
+
+        text_parts = []
+        configs = []
+
+        message_text = message.message or ""
+
+        if message_text.strip():
+            text_parts.append(message_text)
+
+        if not message.document:
+            if message_text:
+                configs.extend(extract_configs(message_text))
+
+            return message_text, configs
+
+        file_name = ""
+        file_size = 0
+        mime_type = ""
+
+        if message.file:
+            file_name = message.file.name or ""
+            file_size = message.file.size or 0
+            mime_type = message.file.mime_type or ""
+
+        is_txt = (
+            file_name.lower().endswith(".txt")
+            or mime_type.lower().startswith("text/plain")
+        )
+
+        log(
+            f"[MTProto FILE] Document detected "
+            f"| Name: {file_name or 'Unknown'} "
+            f"| Size: {file_size} bytes "
+            f"| MIME: {mime_type or 'Unknown'}"
+        )
+
+        if not is_txt:
+            log(
+                f"[MTProto FILE SKIPPED] "
+                f"Not a TXT attachment "
+                f"| {file_name or 'Unknown'}"
+            )
+
+            if message_text:
+                configs.extend(extract_configs(message_text))
+
+            return message_text, configs
+
+        if file_size > MAX_FILE_SIZE:
+            log(
+                f"[MTProto FILE SKIPPED] "
+                f"File exceeds size limit "
+                f"| Size: {file_size} bytes "
+                f"| Limit: {MAX_FILE_SIZE}"
+            )
+
+            if message_text:
+                configs.extend(extract_configs(message_text))
+
+            return message_text, configs
+
+        try:
+            log(
+                f"[MTProto FILE] Downloading "
+                f"| {file_name or 'TXT attachment'}"
+            )
+
+            content_bytes = self.client.download_media(
+                message,
+                file=bytes
+            )
+
+            if not isinstance(content_bytes, bytes):
+                log(
+                    "[MTProto FILE ERROR] "
+                    "Download did not return byte content."
+                )
+
+                if message_text:
+                    configs.extend(extract_configs(message_text))
+
+                return message_text, configs
+
+            if len(content_bytes) > MAX_FILE_SIZE:
+                log(
+                    f"[MTProto FILE SKIPPED] "
+                    f"Downloaded file exceeds size limit "
+                    f"| Size: {len(content_bytes)} bytes"
+                )
+
+                if message_text:
+                    configs.extend(extract_configs(message_text))
+
+                return message_text, configs
+
+            content = decode_text_content(content_bytes)
+
+            if "\x00" in content:
+                log(
+                    f"[MTProto FILE SKIPPED] "
+                    f"Binary content detected "
+                    f"| {file_name}"
+                )
+
+                if message_text:
+                    configs.extend(extract_configs(message_text))
+
+                return message_text, configs
+
+            log(
+                f"[MTProto FILE DOWNLOADED] "
+                f"| Name: {file_name or 'Unknown'} "
+                f"| Bytes: {len(content_bytes)} "
+                f"| Characters: {len(content)} "
+                f"| Lines: {len(content.splitlines())}"
+            )
+
+            debug(
+                f"[MTProto FILE PREVIEW] "
+                f"{repr(content[:1000])}"
+            )
+
+            file_configs = extract_configs(content)
+            configs.extend(file_configs)
+
+            log(
+                f"[MTProto FILE RESULT] "
+                f"| Extracted configs: {len(file_configs)} "
+                f"| File: {file_name or 'Unknown'}"
+            )
+
+            if message_text:
+                configs.extend(extract_configs(message_text))
+
+            return content, configs
+
+        except Exception as exc:
+            log(
+                f"[MTProto FILE ERROR] Download failed "
+                f"| File: {file_name or 'Unknown'} "
+                f"| {type(exc).__name__}: {exc}"
+            )
+
+            if message_text:
+                configs.extend(extract_configs(message_text))
+
+            return message_text, configs
+
+    def disconnect(self):
+        if self.client:
+            try:
+                if self.client.is_connected():
+                    self.client.disconnect()
+                    log("[MTProto] Disconnected.")
+            except Exception as exc:
+                debug(
+                    f"[MTProto] Disconnect warning "
+                    f"| {type(exc).__name__}: {exc}"
+                )
+
+            self.client = None
 
 
 def download_text_attachment(
@@ -669,8 +958,8 @@ def download_text_attachment(
 
     if is_html_response:
         log(
-            f"[FILE] HTML page received "
-            f"| Searching for real download URLs"
+            "[FILE] HTML page received "
+            "| Searching for real download URLs"
         )
 
         soup = BeautifulSoup(response.content, "html.parser")
@@ -714,10 +1003,10 @@ def download_text_attachment(
         if not configs:
             if is_post_permalink(final_url):
                 log(
-                    "[FILE UNAVAILABLE] Telegram public page "
+                    "[FILE INFO] Telegram public page "
                     "does not expose a direct TXT download URL. "
-                    "Native Telegram attachment may require "
-                    "Telegram API or MTProto access."
+                    "Native attachment retrieval is handled "
+                    "through MTProto."
                 )
             else:
                 log(
@@ -768,13 +1057,21 @@ def download_text_attachment(
     return configs
 
 
-def extract_post_texts(soup, channel_url):
+def extract_post_texts(
+    soup,
+    channel_url,
+    telegram_client=None
+):
     posts = []
     attachment_configs = []
 
     eligible_count = 0
     expired_count = 0
     unknown_date_count = 0
+    native_message_count = 0
+    native_file_count = 0
+
+    channel_name = get_channel_name(channel_url)
 
     post_elements = soup.select(".tgme_widget_message_wrap")
 
@@ -810,6 +1107,62 @@ def extract_post_texts(soup, channel_url):
             channel_url
         )
 
+        if telegram_client and post_id.isdigit():
+            message = telegram_client.get_message(
+                channel_name,
+                post_id
+            )
+
+            if message:
+                native_message_count += 1
+
+                message_date = message.date
+
+                if message_date:
+                    if message_date.tzinfo is None:
+                        message_date = message_date.replace(
+                            tzinfo=timezone.utc
+                        )
+                    else:
+                        message_date = message_date.astimezone(
+                            timezone.utc
+                        )
+
+                    message_age = (
+                        datetime.now(timezone.utc) - message_date
+                    )
+
+                    if (
+                        message_age < timedelta(0)
+                        or message_age > timedelta(hours=24)
+                    ):
+                        debug(
+                            f"MTProto message skipped "
+                            f"| ID: {post_id} "
+                            f"| Outside 24-hour window"
+                        )
+                        message = None
+
+                if message:
+                    native_text, native_configs = (
+                        telegram_client.get_message_content(message)
+                    )
+
+                    if native_text.strip():
+                        text_parts.append(native_text)
+
+                    if message.document:
+                        native_file_count += 1
+
+                    attachment_configs.extend(native_configs)
+
+                    debug(
+                        f"MTProto message processed "
+                        f"| ID: {post_id} "
+                        f"| Document: {bool(message.document)} "
+                        f"| Configs: {len(native_configs)}"
+                    )
+
         combined_text = "\n".join(text_parts)
 
         debug(
@@ -832,7 +1185,7 @@ def extract_post_texts(soup, channel_url):
             attachment_configs.extend(file_configs)
 
             debug(
-                f"Post {post_id} attachment result "
+                f"Post {post_id} web attachment result "
                 f"| Configs: {len(file_configs)}"
             )
 
@@ -840,7 +1193,9 @@ def extract_post_texts(soup, channel_url):
         f"Post filtering summary "
         f"| Eligible: {eligible_count} "
         f"| Outside 24h: {expired_count} "
-        f"| Unknown date: {unknown_date_count}"
+        f"| Unknown date: {unknown_date_count} "
+        f"| MTProto messages: {native_message_count} "
+        f"| Native documents: {native_file_count}"
     )
 
     return posts, attachment_configs, eligible_count
@@ -861,7 +1216,10 @@ def get_post_ids(soup):
     return sorted(set(post_ids))
 
 
-def fetch_channel_configs(channel_url):
+def fetch_channel_configs(
+    channel_url,
+    telegram_client=None
+):
     all_configs = []
     before_id = None
     visited_oldest = set()
@@ -898,8 +1256,14 @@ def fetch_channel_configs(channel_url):
             break
 
         post_ids = get_post_ids(soup)
-
         page_signature = tuple(post_ids)
+
+        if not page_signature:
+            log(
+                f"[STOP] {channel_name} "
+                f"| No valid post IDs found"
+            )
+            break
 
         if page_signature in visited_page_ids:
             log(
@@ -912,7 +1276,8 @@ def fetch_channel_configs(channel_url):
 
         posts, attachment_configs, eligible_count = extract_post_texts(
             soup,
-            channel_url
+            channel_url,
+            telegram_client
         )
 
         page_configs = []
@@ -932,13 +1297,6 @@ def fetch_channel_configs(channel_url):
             f"| Page Configs: {len(page_configs)} "
             f"| Total Configs: {len(all_configs)}"
         )
-
-        if not post_ids:
-            log(
-                f"[STOP] {channel_name} "
-                f"| No valid post IDs found"
-            )
-            break
 
         oldest_id = min(post_ids)
 
@@ -1019,6 +1377,15 @@ def main():
     seen = set()
     total_found = 0
 
+    telegram_client = TelegramMediaClient()
+    mtproto_connected = telegram_client.connect()
+
+    if not mtproto_connected:
+        log(
+            "[WARNING] MTProto is unavailable. "
+            "Native Telegram attachments cannot be downloaded."
+        )
+
     log("========== Arista Config Extractor ==========")
     log(f"[CONFIG] Channels: {len(channels)}")
     log(f"[CONFIG] Max pages: {MAX_PAGES}")
@@ -1027,29 +1394,38 @@ def main():
     log("[CONFIG] Attachment inspection: Enabled")
     log(f"[CONFIG] Maximum file size: {MAX_FILE_SIZE} bytes")
     log(f"[CONFIG] Debug logging: {DEBUG}")
+    log(f"[CONFIG] Telethon available: {TELETHON_AVAILABLE}")
+    log(f"[CONFIG] MTProto connected: {mtproto_connected}")
 
-    for channel in channels:
-        log(f"\n[CHANNEL] {channel}")
+    try:
+        for channel in channels:
+            log(f"\n[CHANNEL] {channel}")
 
-        configs = fetch_channel_configs(channel)
+            configs = fetch_channel_configs(
+                channel,
+                telegram_client if mtproto_connected else None
+            )
 
-        log(
-            f"[CHANNEL RESULT] {get_channel_name(channel)} "
-            f"| Extracted: {len(configs)}"
-        )
+            log(
+                f"[CHANNEL RESULT] {get_channel_name(channel)} "
+                f"| Extracted: {len(configs)}"
+            )
 
-        for protocol, config in configs:
-            total_found += 1
+            for protocol, config in configs:
+                total_found += 1
 
-            if config not in seen:
-                seen.add(config)
-                results[protocol].append(config)
-            else:
-                debug(
-                    f"Duplicate skipped "
-                    f"| Protocol: {protocol} "
-                    f"| {config[:150]}"
-                )
+                if config not in seen:
+                    seen.add(config)
+                    results[protocol].append(config)
+                else:
+                    debug(
+                        f"Duplicate skipped "
+                        f"| Protocol: {protocol} "
+                        f"| {config[:150]}"
+                    )
+
+    finally:
+        telegram_client.disconnect()
 
     unique_total = save_results(results)
 

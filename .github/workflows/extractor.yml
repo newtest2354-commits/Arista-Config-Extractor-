@@ -8,7 +8,7 @@ on:
     - cron: "0 */6 * * *"
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: arista-config-extractor
@@ -46,3 +46,17 @@ jobs:
           DEBUG: "true"
         run: |
           python main.py
+
+      - name: Commit and Push Output
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+
+          git add -f output/
+
+          if git diff --cached --quiet; then
+            echo "No output changes detected."
+          else
+            git commit -m "Update extracted proxy configurations"
+            git push
+          fi

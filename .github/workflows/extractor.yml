@@ -1,4 +1,3 @@
-
 name: Arista Config Extractor
 
 on:
@@ -40,5 +39,6 @@ jobs:
         env:
           TELEGRAM_CHANNELS: ${{ secrets.TELEGRAM_CHANNELS }}
           MAX_PAGES: "5"
+          DEBUG: "true"
         run: |
           python main.py

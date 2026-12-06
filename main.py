@@ -2,18 +2,21 @@
 import os
 import re
 import html
+import json
 import requests
 
 from pathlib import Path
-from urllib.parse import urljoin, urlparse
+from urllib.parse import urljoin, urlparse, unquote
 from bs4 import BeautifulSoup
 from datetime import datetime, timezone, timedelta
 
+
 CHANNELS = os.getenv("TELEGRAM_CHANNELS", "").splitlines()
-MAX_PAGES = int(os.getenv("MAX_PAGES", "5"))
+MAX_PAGES = max(1, int(os.getenv("MAX_PAGES", "5")))
 REQUEST_TIMEOUT = 30
 DEBUG = os.getenv("DEBUG", "true").lower() in ("1", "true", "yes", "on")
 MAX_FILE_SIZE = 10 * 1024 * 1024
+MAX_ATTACHMENT_DEPTH = 3
 
 OUTPUT_DIR = Path("output")
 
@@ -31,6 +34,11 @@ SCHEME_PATTERN = re.compile(
     r"(vless|vmess|trojan|ss|hysteria2|hysteria)://"
 )
 
+URL_PATTERN = re.compile(
+    r"""https?://[^\s"'<>]+""",
+    re.I
+)
+
 TRAILING_CHARS = ".,;:!?،؛»\"'"
 
 SESSION = requests.Session()
@@ -38,7 +46,12 @@ SESSION.headers.update({
     "User-Agent": (
         "Mozilla/5.0 (Windows NT 10.0; Win64; x64) "
         "AppleWebKit/537.36 Chrome/131.0.0.0 Safari/537.36"
-    )
+    ),
+    "Accept": (
+        "text/html,application/xhtml+xml,"
+        "application/octet-stream,text/plain,*/*"
+    ),
+    "Accept-Language": "en-US,en;q=0.9"
 })
 
 
@@ -52,12 +65,10 @@ def debug(message):
 
 
 def normalize_channel_url(value):
-    value = value.strip()
+    value = value.strip().rstrip("/")
 
     if not value:
         return None
-
-    value = value.rstrip("/")
 
     match = re.search(
         r"(?:https?://)?t\.me/(?:s/)?([a-zA-Z0-9_]+)",
@@ -117,10 +128,74 @@ def is_today_message(post):
 
 
 def get_post_id(post):
-    value = post.get("data-post", "")
-    match = re.search(r"/(\d+)$", value)
+    candidates = [post]
+    candidates.extend(post.select("[data-post]"))
 
-    return match.group(1) if match else "unknown"
+    for element in candidates:
+        value = element.get("data-post", "").strip()
+
+        if value:
+            match = re.search(r"/(\d+)(?:\?.*)?$", value)
+
+            if match:
+                return match.group(1)
+
+    for element in [post] + post.select("[id]"):
+        value = element.get("id", "")
+
+        match = re.search(
+            r"(?:message|post)[_-](\d+)$",
+            value,
+            re.I
+        )
+
+        if match:
+            return match.group(1)
+
+    return "unknown"
+
+
+def is_post_permalink(url):
+    try:
+        parsed = urlparse(url)
+        host = parsed.netloc.lower()
+        path = parsed.path.strip("/")
+
+        if host not in ("t.me", "www.t.me"):
+            return False
+
+        parts = path.split("/")
+
+        if len(parts) == 2 and parts[1].isdigit():
+            return True
+
+        if len(parts) == 3 and parts[0] == "s" and parts[2].isdigit():
+            return True
+
+        return False
+
+    except (ValueError, AttributeError):
+        return False
+
+
+def is_direct_text_url(url, label=""):
+    try:
+        parsed = urlparse(url)
+        path = unquote(parsed.path).lower()
+        filename = unquote(label).lower()
+
+        if is_post_permalink(url):
+            return False
+
+        return (
+            path.endswith(".txt")
+            or ".txt" in filename
+            or "filename=" in parsed.query.lower()
+            and ".txt" in parsed.query.lower()
+        )
+
+    except (ValueError, AttributeError):
+        return False
 
 
 def clean_candidate(candidate):
@@ -156,7 +231,6 @@ def extract_configs(text):
             end = min(end, newline)
 
         candidate = clean_candidate(text[start:end])
-
         scheme = match.group(1).lower()
 
         if candidate:
@@ -175,7 +249,8 @@ def fetch_response(url):
     response = SESSION.get(
         url,
         timeout=REQUEST_TIMEOUT,
-        allow_redirects=True
+        allow_redirects=True,
+        stream=False
     )
 
     response.raise_for_status()
@@ -193,34 +268,114 @@ def fetch_response(url):
 def fetch_channel_page(url):
     response = fetch_response(url)
 
-    return BeautifulSoup(response.text, "html.parser")
+    return BeautifulSoup(response.content, "html.parser")
 
 
-def is_document_link(anchor):
-    href = anchor.get("href", "").strip()
-    label = anchor.get_text(" ", strip=True).lower()
+def get_element_attributes(element):
+    values = []
 
-    classes = " ".join(anchor.get("class", [])).lower()
+    for key, value in element.attrs.items():
+        if isinstance(value, list):
+            value = " ".join(str(item) for item in value)
 
-    parent = anchor.parent
-    parent_classes = ""
+        if isinstance(value, str) and value.strip():
+            values.append((key.lower(), value.strip()))
 
-    if parent:
-        parent_classes = " ".join(
-            parent.get("class", [])
-        ).lower()
+    return values
 
-    path = urlparse(href).path.lower()
 
-    return bool(
-        path.endswith(".txt")
-        or ".txt" in label
-        or "document" in classes
-        or "document" in parent_classes
+def get_document_label(element):
+    parts = []
+
+    for selector in (
+        ".tgme_widget_message_document_title",
+        ".tgme_widget_message_document_name",
+        ".tgme_widget_message_document_extra",
+        ".tgme_widget_message_document_size"
+    ):
+        for child in element.select(selector):
+            value = child.get_text(" ", strip=True)
+
+            if value:
+                parts.append(value)
+
+    title = element.get("title", "")
+    aria_label = element.get("aria-label", "")
+
+    if title:
+        parts.append(title)
+
+    if aria_label:
+        parts.append(aria_label)
+
+    visible_text = element.get_text(" ", strip=True)
+
+    if visible_text:
+        parts.append(visible_text)
+
+    return " ".join(dict.fromkeys(parts)).strip()
+
+
+def collect_document_urls(element, base_url):
+    links = []
+
+    for node in [element] + element.select("*"):
+        for key, value in get_element_attributes(node):
+            if key in (
+                "href",
+                "src",
+                "data-url",
+                "data-href",
+                "data-download",
+                "data-file",
+                "data-document",
+                "data-src"
+            ):
+                if value.startswith(("http://", "https://", "/")):
+                    links.append(urljoin(base_url, value))
+
+            elif key.startswith("data-"):
+                for match in URL_PATTERN.findall(value):
+                    links.append(html.unescape(match))
+
+    raw_html = str(element)
+
+    for match in URL_PATTERN.findall(raw_html):
+        links.append(html.unescape(match))
+
+    result = []
+
+    for link in links:
+        link = link.rstrip(".,;:!?\"'")
+
+        if link not in result:
+            result.append(link)
+
+    return result
+
+
+def is_document_element(element):
+    classes = " ".join(element.get("class", [])).lower()
+
+    identifiers = (
+        "document",
+        "file",
+        "attachment"
     )
 
+    if any(item in classes for item in identifiers):
+        return True
 
-def collect_post_content(post):
+    for key, value in get_element_attributes(element):
+        if key.startswith("data-") and any(
+            item in key for item in identifiers
+        ):
+            return True
+
+    return False
+
+
+def collect_post_content(post, base_url):
     text_parts = []
     document_links = []
 
@@ -230,18 +385,21 @@ def collect_post_content(post):
     )
 
     if message_text:
-        message_html = str(message_text)
+        message_copy = BeautifulSoup(
+            str(message_text),
+            "html.parser"
+        )
 
-        for br in message_text.select("br"):
+        for br in message_copy.select("br"):
             br.replace_with("\n")
 
-        visible_text = message_text.get_text("", strip=False)
+        visible_text = message_copy.get_text("", strip=False)
 
         if visible_text.strip():
             text_parts.append(visible_text)
 
         debug(
-            f"Message HTML size: {len(message_html)} "
+            f"Message HTML size: {len(str(message_text))} "
             f"| Visible text size: {len(visible_text)}"
         )
 
@@ -252,50 +410,82 @@ def collect_post_content(post):
         if not href:
             continue
 
+        absolute_url = urljoin(base_url, href)
+
         if SCHEME_PATTERN.search(href):
             text_parts.append(href)
 
         if SCHEME_PATTERN.search(anchor_text):
             text_parts.append(anchor_text)
 
-        if is_document_link(anchor):
-            document_url = urljoin("https://t.me", href)
+        if is_document_element(anchor) or is_direct_text_url(
+            absolute_url,
+            anchor_text
+        ):
+            label = get_document_label(anchor) or anchor_text or href
 
-            document_links.append((
-                document_url,
-                anchor_text or href
-            ))
+            document_links.append((absolute_url, label))
 
             debug(
-                f"Document link detected "
-                f"| Label: {anchor_text[:100]} "
-                f"| URL: {document_url}"
+                f"Document element detected "
+                f"| Label: {label[:120]} "
+                f"| URL: {absolute_url}"
             )
+
+    document_selectors = (
+        ".tgme_widget_message_document_wrap",
+        ".tgme_widget_message_document",
+        "[data-document]",
+        "[data-file]",
+        "[data-download]"
+    )
+
+    for selector in document_selectors:
+        for element in post.select(selector):
+            label = get_document_label(element)
+
+            urls = collect_document_urls(element, base_url)
+
+            for url in urls:
+                document_links.append((url, label))
+
+                debug(
+                    f"Document attribute URL detected "
+                    f"| Selector: {selector} "
+                    f"| Label: {label[:100]} "
+                    f"| URL: {url}"
+                )
 
     for element in post.select(
         "[data-text], [data-content], [data-url], [data-href]"
     ):
-        for attribute in (
-            "data-text",
-            "data-content",
-            "data-url",
-            "data-href"
-        ):
-            value = element.get(attribute, "").strip()
-
-            if value:
+        for key, value in get_element_attributes(element):
+            if key in (
+                "data-text",
+                "data-content",
+                "data-url",
+                "data-href"
+            ):
                 text_parts.append(value)
 
     for element in post.select("[title], [aria-label]"):
-        for attribute in ("title", "aria-label"):
-            value = element.get(attribute, "").strip()
+        for key in ("title", "aria-label"):
+            value = element.get(key, "").strip()
 
             if value and SCHEME_PATTERN.search(value):
                 text_parts.append(value)
 
-    document_links = list(dict.fromkeys(document_links))
+    unique_links = []
+    seen = set()
 
-    return text_parts, document_links
+    for url, label in document_links:
+        key = (url, label)
+
+        if key not in seen:
+            seen.add(key)
+            unique_links.append((url, label))
+
+    return text_parts, unique_links
 
 
 def find_file_links(soup, base_url):
@@ -307,24 +497,107 @@ def find_file_links(soup, base_url):
         if not href:
             continue
 
-        label = anchor.get_text(" ", strip=True)
-        path = urlparse(href).path.lower()
-        classes = " ".join(anchor.get("class", [])).lower()
+        url = urljoin(base_url, href)
+        label = get_document_label(anchor) or anchor.get_text(
+            " ",
+            strip=True
+        )
 
-        if (
-            path.endswith(".txt")
-            or ".txt" in label.lower()
-            or "document" in classes
-        ):
-            links.append((
-                urljoin(base_url, href),
-                label or href
-            ))
+        if is_direct_text_url(url, label):
+            links.append((url, label or href))
 
-    return list(dict.fromkeys(links))
+    for element in soup.select(
+        "[data-url], [data-href], [data-download], "
+        "[data-file], [data-document], [data-src]"
+    ):
+        label = get_document_label(element)
+
+        for url in collect_document_urls(element, base_url):
+            if is_direct_text_url(url, label):
+                links.append((url, label))
+
+    raw_html = html.unescape(str(soup))
+
+    for match in URL_PATTERN.findall(raw_html):
+        url = match.rstrip(".,;:!?\"'")
+
+        if is_direct_text_url(url):
+            links.append((url, "TXT attachment URL"))
+
+    unique = []
+    seen = set()
+
+    for url, label in links:
+        if url not in seen:
+            seen.add(url)
+            unique.append((url, label))
+
+    return unique
 
 
-def download_text_attachment(url, label="", visited=None, depth=0):
+def extract_embedded_urls(soup, base_url):
+    found = []
+
+    for script in soup.find_all("script"):
+        content = script.string or script.get_text()
+
+        if not content:
+            continue
+
+        content = html.unescape(content)
+
+        for match in URL_PATTERN.findall(content):
+            url = match.rstrip(".,;:!?\"'")
+
+            if is_direct_text_url(url):
+                found.append(url)
+
+        try:
+            data = json.loads(content)
+
+            serialized = json.dumps(data, ensure_ascii=False)
+
+            for match in URL_PATTERN.findall(serialized):
+                url = match.rstrip(".,;:!?\"'")
+
+                if is_direct_text_url(url):
+                    found.append(url)
+
+        except (ValueError, TypeError):
+            pass
+
+    for meta in soup.select("meta[content]"):
+        value = meta.get("content", "").strip()
+
+        if value.startswith(("http://", "https://")):
+            url = urljoin(base_url, value)
+
+            if is_direct_text_url(url):
+                found.append(url)
+
+    return list(dict.fromkeys(found))
+
+
+def decode_text_content(content):
+    for encoding in ("utf-8-sig", "utf-8", "utf-16"):
+        try:
+            decoded = content.decode(encoding)
+
+            if "\x00" not in decoded:
+                return decoded
+
+        except (UnicodeDecodeError, LookupError):
+            continue
+
+    return content.decode("utf-8", errors="replace")
+
+
+def download_text_attachment(
+    url,
+    label="",
+    visited=None,
+    depth=0
+):
     if visited is None:
         visited = set()
 
@@ -332,16 +605,23 @@ def download_text_attachment(url, label="", visited=None, depth=0):
         debug(f"Attachment already visited: {url}")
         return []
 
-    if depth > 3:
-        debug(f"Attachment inspection depth limit reached: {url}")
+    if depth > MAX_ATTACHMENT_DEPTH:
+        debug(f"Attachment depth limit reached: {url}")
         return []
 
     visited.add(url)
 
+    if is_post_permalink(url):
+        log(
+            f"[FILE] Telegram post permalink detected "
+            f"| Not a direct file URL "
+            f"| {url}"
+        )
+
     log(
         f"[FILE] Inspecting attachment "
         f"| Depth: {depth} "
-        f"| Label: {label[:100]} "
+        f"| Label: {label[:120]} "
         f"| URL: {url}"
     )
 
@@ -349,18 +629,21 @@ def download_text_attachment(url, label="", visited=None, depth=0):
         response = fetch_response(url)
 
     except requests.RequestException as exc:
-        log(f"[FILE ERROR] Download failed: {url} | {exc}")
+        log(f"[FILE ERROR] Request failed | {url} | {exc}")
         return []
 
     content_type = response.headers.get(
-        "Content-Type", ""
+        "Content-Type",
+        ""
     ).lower()
 
     content_disposition = response.headers.get(
-        "Content-Disposition", ""
+        "Content-Disposition",
+        ""
     ).lower()
 
-    final_path = urlparse(response.url).path.lower()
+    final_url = response.url
+    final_path = unquote(urlparse(final_url).path).lower()
 
     is_txt = (
         final_path.endswith(".txt")
@@ -375,22 +658,50 @@ def download_text_attachment(url, label="", visited=None, depth=0):
         )
         return []
 
-    if "text/html" in content_type or response.content[:100].lower().lstrip().startswith(
-        (b"<!doctype html", b"<html")
-    ):
+    content_start = response.content[:200].lower().lstrip()
+
+    is_html_response = (
+        "text/html" in content_type
+        or content_start.startswith(
+            (b"<!doctype html", b"<html", b"<head", b"<body")
+        )
+    )
+
+    if is_html_response:
         log(
-            f"[FILE] Received HTML page instead of raw file "
-            f"| Inspecting page for download links"
+            f"[FILE] HTML page received "
+            f"| Searching for real download URLs"
         )
 
         soup = BeautifulSoup(response.content, "html.parser")
-        file_links = find_file_links(soup, response.url)
 
-        debug(f"File links found on attachment page: {len(file_links)}")
+        file_links = find_file_links(soup, final_url)
+        embedded_links = extract_embedded_urls(soup, final_url)
+
+        for embedded_url in embedded_links:
+            file_links.append((
+                embedded_url,
+                "Embedded TXT attachment"
+            ))
+
+        unique_links = []
+        seen_links = set()
+
+        for file_url, file_label in file_links:
+            if file_url not in seen_links:
+                seen_links.add(file_url)
+                unique_links.append((file_url, file_label))
+
+        debug(
+            f"Attachment page analysis "
+            f"| HTML size: {len(response.content)} "
+            f"| Download links: {len(unique_links)} "
+            f"| Embedded links: {len(embedded_links)}"
+        )
 
         configs = []
 
-        for file_url, file_label in file_links:
+        for file_url, file_label in unique_links:
             configs.extend(
                 download_text_attachment(
                     file_url,
@@ -401,18 +712,28 @@ def download_text_attachment(url, label="", visited=None, depth=0):
             )
 
         if not configs:
-            debug(
-                f"No downloadable text attachment discovered "
-                f"| Page: {response.url}"
-            )
+            if is_post_permalink(final_url):
+                log(
+                    "[FILE UNAVAILABLE] Telegram public page "
+                    "does not expose a direct TXT download URL. "
+                    "Native Telegram attachment may require "
+                    "Telegram API or MTProto access."
+                )
+            else:
+                log(
+                    f"[FILE UNAVAILABLE] No downloadable TXT "
+                    f"link found | {final_url}"
+                )
 
         return configs
 
-    if not (
-        is_txt
-        or "text/plain" in content_type
+    is_text_response = (
+        "text/plain" in content_type
         or "application/octet-stream" in content_type
-    ):
+        or is_txt
+    )
+
+    if not is_text_response:
         log(
             f"[FILE SKIPPED] Unsupported content "
             f"| Type: {content_type or 'Unknown'} "
@@ -420,19 +741,10 @@ def download_text_attachment(url, label="", visited=None, depth=0):
         )
         return []
 
-    if "application/octet-stream" in content_type and not is_txt:
-        debug(
-            "Binary content type without a .txt filename; "
-            "attempting text decoding"
-        )
-
-    try:
-        content = response.content.decode("utf-8-sig")
-    except UnicodeDecodeError:
-        content = response.content.decode("utf-8", errors="replace")
+    content = decode_text_content(response.content)
 
     if "\x00" in content:
-        log(f"[FILE SKIPPED] Binary data detected: {response.url}")
+        log(f"[FILE SKIPPED] Binary data detected: {final_url}")
         return []
 
     log(
@@ -443,35 +755,45 @@ def download_text_attachment(url, label="", visited=None, depth=0):
         f"| Type: {content_type}"
     )
 
-    debug(f"Attachment preview: {repr(content[:1200])}")
+    debug(f"Attachment preview: {repr(content[:1000])}")
 
     configs = extract_configs(content)
 
     log(
         f"[FILE RESULT] "
         f"| Extracted configs: {len(configs)} "
-        f"| URL: {response.url}"
+        f"| URL: {final_url}"
     )
 
     return configs
 
 
-def extract_post_texts(soup):
+def extract_post_texts(soup, channel_url):
     posts = []
+    attachment_configs = []
+
     eligible_count = 0
     expired_count = 0
     unknown_date_count = 0
 
-    for post in soup.select(".tgme_widget_message_wrap"):
+    post_elements = soup.select(".tgme_widget_message_wrap")
+
+    for post in post_elements:
         post_id = get_post_id(post)
         post_time = get_message_post_time(post)
 
         if post_time is None:
             unknown_date_count += 1
-            debug(f"Post {post_id} skipped | Date unavailable")
+
+            debug(
+                f"Post {post_id} skipped "
+                f"| Date unavailable"
+            )
             continue
 
-        if not is_today_message(post):
+        age = datetime.now(timezone.utc) - post_time
+
+        if age < timedelta(0) or age > timedelta(hours=24):
             expired_count += 1
 
             debug(
@@ -483,7 +805,10 @@ def extract_post_texts(soup):
 
         eligible_count += 1
 
-        text_parts, document_links = collect_post_content(post)
+        text_parts, document_links = collect_post_content(
+            post,
+            channel_url
+        )
 
         combined_text = "\n".join(text_parts)
 
@@ -504,14 +829,12 @@ def extract_post_texts(soup):
                 label
             )
 
-            for protocol, config in file_configs:
-                posts.append(config)
+            attachment_configs.extend(file_configs)
 
-                debug(
-                    f"Attachment config added "
-                    f"| Protocol: {protocol} "
-                    f"| Length: {len(config)}"
-                )
+            debug(
+                f"Post {post_id} attachment result "
+                f"| Configs: {len(file_configs)}"
+            )
 
     debug(
         f"Post filtering summary "
@@ -520,23 +843,20 @@ def extract_post_texts(soup):
         f"| Unknown date: {unknown_date_count}"
     )
 
-    return posts, eligible_count
+    return posts, attachment_configs, eligible_count
 
 
 def get_post_ids(soup):
     post_ids = []
 
-    elements = soup.select(
-        ".tgme_widget_message_wrap[data-post], "
-        ".tgme_widget_message[data-post]"
-    )
+    for element in soup.select(
+        ".tgme_widget_message_wrap, "
+        ".tgme_widget_message"
+    ):
+        post_id = get_post_id(element)
 
-    for element in elements:
-        value = element.get("data-post", "")
-        match = re.search(r"/(\d+)$", value)
-
-        if match:
-            post_ids.append(int(match.group(1)))
+        if post_id.isdigit():
+            post_ids.append(int(post_id))
 
     return sorted(set(post_ids))
 
@@ -545,6 +865,7 @@ def fetch_channel_configs(channel_url):
     all_configs = []
     before_id = None
     visited_oldest = set()
+    visited_page_ids = set()
 
     channel_name = get_channel_name(channel_url)
 
@@ -576,16 +897,32 @@ def fetch_channel_configs(channel_url):
             )
             break
 
-        posts, eligible_count = extract_post_texts(soup)
+        post_ids = get_post_ids(soup)
+
+        page_signature = tuple(post_ids)
+
+        if page_signature in visited_page_ids:
+            log(
+                f"[STOP] {channel_name} "
+                f"| Repeated page detected"
+            )
+            break
+
+        visited_page_ids.add(page_signature)
+
+        posts, attachment_configs, eligible_count = extract_post_texts(
+            soup,
+            channel_url
+        )
 
         page_configs = []
 
         for post_text in posts:
             page_configs.extend(extract_configs(post_text))
 
-        all_configs.extend(page_configs)
+        page_configs.extend(attachment_configs)
 
-        post_ids = get_post_ids(soup)
+        all_configs.extend(page_configs)
 
         log(
             f"[INFO] {channel_name} "
@@ -597,7 +934,10 @@ def fetch_channel_configs(channel_url):
         )
 
         if not post_ids:
-            log(f"[STOP] {channel_name} | No post IDs found")
+            log(
+                f"[STOP] {channel_name} "
+                f"| No valid post IDs found"
+            )
             break
 
         oldest_id = min(post_ids)
@@ -682,9 +1022,9 @@ def main():
     log("========== Arista Config Extractor ==========")
     log(f"[CONFIG] Channels: {len(channels)}")
     log(f"[CONFIG] Max pages: {MAX_PAGES}")
-    log(f"[CONFIG] Time filter: Last 24 hours")
-    log(f"[CONFIG] Config validation: Disabled")
-    log(f"[CONFIG] Attachment inspection: Enabled")
+    log("[CONFIG] Time filter: Last 24 hours")
+    log("[CONFIG] Config validation: Disabled")
+    log("[CONFIG] Attachment inspection: Enabled")
     log(f"[CONFIG] Maximum file size: {MAX_FILE_SIZE} bytes")
     log(f"[CONFIG] Debug logging: {DEBUG}")
 

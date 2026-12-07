@@ -25,26 +25,32 @@ PROTOCOLS = {
     "vless": {
         "title": "🔹 VLESS",
         "hashtag": "#VLESS #AristaPanel",
+        "scheme": "vless",
     },
     "vmess": {
         "title": "🔷 VMESS",
         "hashtag": "#VMESS #AristaPanel",
+        "scheme": "vmess",
     },
     "trojan": {
         "title": "🟠 TROJAN",
         "hashtag": "#TROJAN #AristaPanel",
+        "scheme": "trojan",
     },
     "shadowsocks": {
         "title": "🟣 SHADOWSOCKS",
         "hashtag": "#Shadowsocks #AristaPanel",
+        "scheme": "ss",
     },
     "hysteria": {
         "title": "⚡ HYSTERIA",
         "hashtag": "#Hysteria #AristaPanel",
+        "scheme": "hysteria",
     },
     "hysteria2": {
         "title": "🚀 HYSTERIA2",
         "hashtag": "#Hysteria2 #AristaPanel",
+        "scheme": "hysteria2",
     },
 }
 
@@ -59,7 +65,9 @@ logger = logging.getLogger("AristaPublisher")
 def normalize_config(config, protocol):
     config = config.strip()
 
-    if not config.startswith(f"{protocol}://"):
+    scheme = PROTOCOLS[protocol]["scheme"]
+
+    if not config.lower().startswith(f"{scheme}://"):
         return None
 
     config = config.split("#", 1)[0].strip()
@@ -237,6 +245,16 @@ def send_message(message):
         except requests.RequestException as error:
             logger.error(
                 "Telegram request failed | Attempt %s | %s",
+                attempt + 1,
+                error,
+            )
+
+            if attempt < 2:
+                time.sleep(3)
+
+        except ValueError as error:
+            logger.error(
+                "Invalid Telegram API response | Attempt %s | %s",
                 attempt + 1,
                 error,
             )

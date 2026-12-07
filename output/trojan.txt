@@ -1,29 +1,11 @@
-trojan://3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV@fr.pipewer.com:8443?security=tls&alpn=http%2F1.1&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=fr.pipewer.com#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%B7
-trojan://3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV@136.176.67.243:8443?security=tls&alpn=http%2F1.1&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=fr.pipewer.com#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%B7
-trojan://5GLNLmNZFM@159.194.246.98:2083?security=tls&alpn=h2&insecure=0&headerType=none&fp=ios&type=tcp&allowInsecure=0&sni=159.194.246.98#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B7%F0%9F%87%BA
-trojan://7b3109586b86483e3cfbe7acf298df37@77.216.138.73:2083?security=tls&alpn=h2%2Chttp%2F1.1&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=v.bitfabric.cam#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A9%F0%9F%87%AA
-trojan://7b3109586b86483e3cfbe7acf298df37@v.bitfabric.cam:2083?security=tls&alpn=h2%2Chttp%2F1.1&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=v.bitfabric.cam#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%B7
-trojan://5GLNLmNZFM@159.194.246.98:2053?security=tls&alpn=h2&insecure=0&headerType=none&fp=ios&type=tcp&allowInsecure=0&sni=159.194.246.98#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B7%F0%9F%87%BA
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@66.212.28.12:3756?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t06.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?security=tls&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=t06.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t07.emfast.top:8620?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t07.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t07.emfast.top:8620?security=tls&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=t07.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@66.212.28.12:8620?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t07.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@66.212.28.12:3756?security=tls&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=t06.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@66.212.28.12:8620?security=tls&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=t07.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://5GLNLmNZFM@159.194.246.98:2083?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=159.194.246.98#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B7%F0%9F%87%BA
-trojan://7b3109586b86483e3cfbe7acf298df37@v.bitfabric.cam:2083?security=tls&alpn=h2%2Chttp%2F1.1&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=v.bitfabric.cam#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%B7
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t06.emfast.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
-trojan://5GLNLmNZFM@159.194.246.98:8443?security=tls&alpn=h2&insecure=0&headerType=none&fp=ios&type=tcp&allowInsecure=0&sni=159.194.246.98#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B7%F0%9F%87%BA
 trojan://M8Y-wBehs9poN-tL7BZyjntoarpZWHfW@177.202.92.11:443?path=%2Ftrojan&security=tls&insecure=0&fp=qq&type=ws&allowInsecure=0&sni=nltroja1.cryposikel.ru#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B3%F0%9F%87%B1
 trojan://2c366360-0333-4738-9423-6d5b378e3594@zhilegelian444.bpca2026.top:443?path=%2Fimages&security=tls&insecure=0&host=zhilegelian444.bpca2026.top&type=ws&allowInsecure=0&sni=zhilegelian444.bpca2026.top#Channel%20id%3A%20%40ShadowProxy66
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@66.212.28.12:3756?security=tls&sni=t06.emfast.top#🇺🇸 United States 🍓 @xixv2ray
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@66.212.28.12:8620?sni=t07.emfast.top#🇺🇸 United States 🍓 @xixv2ray
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t06.emfast.top:3756?#🇺🇸 United States 🍓 @xixv2ray
-trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t07.emfast.top:8620?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t07.emfast.top#🇺🇸 United States 🍓 @xixv2ray
-trojan://bpb-trojan@singapore.com:443?security=tls&sni=kargar001.pages.dev&alpn=h3&fp=randomized&allowlnsecure=1&type=ws&host=kargar001.pages.dev&path=/tr?ed=2560#🇺🇸 United States 🍓 @xixv2ray
-trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com#🇺🇸 United States 🍓 @xixv2ray
+trojan://3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV@136.176.67.243:8443?security=tls&alpn=http%2F1.1&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=fr.pipewer.com#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%B7
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t21.emnode.top:8773?security=tls&insecure=0&headerType=none&fp=firefox&type=tcp&allowInsecure=0&sni=t21.emnode.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A9%F0%9F%87%AA
+trojan://t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX@78.17.171.140:2053?path=%2F2fc2ec03a65d451dffa4592d68c43a29%3F&security=tls&alpn=http%2F1.1&insecure=0&host=ra-p1.victorycloud.ru&type=ws&allowInsecure=0&sni=ra-p1.victorycloud.ru#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B5%F0%9F%87%B1
+trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@156.226.174.41:3232?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=t29.emnode.top#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A9%F0%9F%87%AA
+trojan://7b3109586b86483e3cfbe7acf298df37@77.216.138.73:2083?security=tls&alpn=h2%2Chttp%2F1.1&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=v.bitfabric.cam#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A9%F0%9F%87%AA
+trojan://t5ZTZ0bYgRLNmJKv-Wg2wmsMx21s6RhX@78.17.171.140:2053?path=%2F2fc2ec03a65d451dffa4592d68c43a29&security=tls&alpn=http%2F1.1&insecure=0&fp=chrome&type=ws&allowInsecure=0&sni=ra-p1.victorycloud.ru#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B5%F0%9F%87%B1
 trojan://3T6zSwr1A1RXU-ym8BNd-wjRBm5KPV@fr.pipewer.com:8443?alpn=http/1.1&fp=firefox&security=tls&sni=fr.pipewer.com&type=tcp#🇺🇸 United States 🍓 @xixv2ray
 trojan://5GLNLmNZFM@159.194.246.98:2083?sni=159.194.246.98&peer=159.194.246.98&security=tls#🇸🇪 Sweden 🍓 @xixv2ray
 trojan://5GLNLmNZFM@159.194.246.98:2095?security=tls&sni=159.194.246.98#🇸🇪 Sweden 🍓 @xixv2ray
@@ -33,3 +15,4 @@ trojan://7b3109586b86483e3cfbe7acf298df37@v.bitfabric.cam:2083?sni=v.bitfabric.c
 trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t21.emnode.top:8773?type=tcp&security=tls&sni=t21.emnode.top&allowInsecure=1#🇸🇨 Seychelles 🍓 @xixv2ray
 trojan://afb659e0-ffab-471e-b682-696f8c5b3c47@t29.emnode.top:3232?type=tcp&security=tls&sni=t29.emnode.top&allowInsecure=1#🇸🇨 Seychelles 🍓 @xixv2ray
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@157.254.38.210:20003?security=tls&sni=hk.catxstar.com#🇺🇸 United States 🍓 @xixv2ray
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com#🇺🇸 United States 🍓 @xixv2ray

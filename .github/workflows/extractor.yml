@@ -4,9 +4,6 @@ name: Arista Config Extractor
 on:
   workflow_dispatch:
 
-  schedule:
-    - cron: "0 */1 * * *"
-
 permissions:
   contents: write
 

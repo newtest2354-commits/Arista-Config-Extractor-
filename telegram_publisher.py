@@ -17,8 +17,10 @@ CHAT_ID = os.getenv("TELEGRAM_CHAT_ID", "").strip()
 
 CONFIGS_PER_MESSAGE = 20
 MAX_MESSAGE_LENGTH = 4096
+MAX_RETRIES = 5
 TAG = "aristapanel"
 REQUEST_TIMEOUT = 30
+RETRY_DELAY = 3
 TEXT_SEPARATOR = "➖➖➖➖➖➖➖➖"
 
 PROTOCOLS = {
@@ -26,31 +28,37 @@ PROTOCOLS = {
         "title": "🔹 VLESS",
         "hashtag": "#VLESS #AristaPanel",
         "scheme": "vless",
+        "sticker": "CAACAgQAAxkBAAFY8ZJrF49zsxxXU18VI5T74-lAlS7qygACxR4AAiJXwFD-mCqmGIjGtj0E",
     },
     "vmess": {
         "title": "🔷 VMESS",
         "hashtag": "#VMESS #AristaPanel",
         "scheme": "vmess",
+        "sticker": "CAACAgQAAxkBAAFY8ZRrF5AFkBtL3ZasNrneTW88dVqywQACyTUAAik0wFB7HD2dscg-Kz0E",
     },
     "trojan": {
         "title": "🟠 TROJAN",
         "hashtag": "#TROJAN #AristaPanel",
         "scheme": "trojan",
+        "sticker": "CAACAgQAAxkBAAFY8ZhrF5BrifdrNymaSKjBbjt_vmPdWgAC5SEAAq6JwFCmmUGpjkloNj0E",
     },
     "shadowsocks": {
         "title": "🟣 SHADOWSOCKS",
         "hashtag": "#Shadowsocks #AristaPanel",
         "scheme": "ss",
+        "sticker": "CAACAgQAAxkBAAFY8ZxrF5C794Fjn8Y3kQpT5ShfuajJfwACYyUAAt_VwFD-xYxCBwuz_z0E",
     },
     "hysteria": {
         "title": "⚡ HYSTERIA",
         "hashtag": "#Hysteria #AristaPanel",
         "scheme": "hysteria",
+        "sticker": "CAACAgQAAxkBAAFY8aJrF5DxdiB_zmOMmpEkR5QIKPyN-wACYSkAAiDUwFA8JUEP1scZRj0E",
     },
     "hysteria2": {
         "title": "🚀 HYSTERIA2",
         "hashtag": "#Hysteria2 #AristaPanel",
         "scheme": "hysteria2",
+        "sticker": "CAACAgQAAxkBAAFY8alrF5Etgsy8zw6u2A8XVeVJgKHiKwACSyIAApNKuFADL_H8kuHx1z0E",
     },
 }
 
@@ -195,17 +203,10 @@ def create_batches(protocol, configs):
     return batches
 
 
-def send_message(message):
-    url = f"https://api.telegram.org/bot{BOT_TOKEN}/sendMessage"
+def send_telegram_request(method, payload, protocol, item_type):
+    url = f"https://api.telegram.org/bot{BOT_TOKEN}/{method}"
 
-    payload = {
-        "chat_id": CHAT_ID,
-        "text": message,
-        "parse_mode": "HTML",
-        "disable_web_page_preview": True,
-    }
-
-    for attempt in range(3):
+    for attempt in range(1, MAX_RETRIES + 1):
         try:
             response = requests.post(
                 url,
@@ -227,42 +228,98 @@ def send_message(message):
                 ).get("retry_after", 5)
 
                 logger.warning(
-                    "Rate limited. Waiting %s seconds.",
+                    "%s | %s | Rate limited | Attempt %s/%s | Waiting %s seconds.",
+                    protocol.upper(),
+                    item_type,
+                    attempt,
+                    MAX_RETRIES,
                     retry_after,
                 )
 
-                time.sleep(retry_after + 1)
-                continue
+                if attempt < MAX_RETRIES:
+                    time.sleep(retry_after + 1)
+                    continue
 
-            logger.error(
-                "Telegram API error | %s | %s",
-                error_code,
-                description,
-            )
+            else:
+                logger.warning(
+                    "%s | %s | Telegram API error | Attempt %s/%s | %s | %s",
+                    protocol.upper(),
+                    item_type,
+                    attempt,
+                    MAX_RETRIES,
+                    error_code,
+                    description,
+                )
 
-            return False
+            if attempt < MAX_RETRIES and error_code != 429:
+                time.sleep(RETRY_DELAY)
 
         except requests.RequestException as error:
-            logger.error(
-                "Telegram request failed | Attempt %s | %s",
-                attempt + 1,
+            logger.warning(
+                "%s | %s | Request failed | Attempt %s/%s | %s",
+                protocol.upper(),
+                item_type,
+                attempt,
+                MAX_RETRIES,
                 error,
             )
 
-            if attempt < 2:
-                time.sleep(3)
+            if attempt < MAX_RETRIES:
+                time.sleep(RETRY_DELAY)
 
-        except ValueError as error:
-            logger.error(
-                "Invalid Telegram API response | Attempt %s | %s",
-                attempt + 1,
+        except (ValueError, AttributeError) as error:
+            logger.warning(
+                "%s | %s | Invalid Telegram response | Attempt %s/%s | %s",
+                protocol.upper(),
+                item_type,
+                attempt,
+                MAX_RETRIES,
                 error,
             )
 
-            if attempt < 2:
-                time.sleep(3)
+            if attempt < MAX_RETRIES:
+                time.sleep(RETRY_DELAY)
+
+    logger.error(
+        "%s | %s | Failed after %s attempts.",
+        protocol.upper(),
+        item_type,
+        MAX_RETRIES,
+    )
 
     return False
+
+
+def send_message(message, protocol):
+    payload = {
+        "chat_id": CHAT_ID,
+        "text": message,
+        "parse_mode": "HTML",
+        "disable_web_page_preview": True,
+    }
+
+    return send_telegram_request(
+        "sendMessage",
+        payload,
+        protocol,
+        "Message",
+    )
+
+
+def send_sticker(protocol):
+    sticker = PROTOCOLS[protocol]["sticker"]
+
+    payload = {
+        "chat_id": CHAT_ID,
+        "sticker": sticker,
+    }
+
+    return send_telegram_request(
+        "sendSticker",
+        payload,
+        protocol,
+        "Sticker",
+    )
 
 
 def publish_protocol(protocol):
@@ -285,6 +342,19 @@ def publish_protocol(protocol):
         len(batches),
     )
 
+    sticker_sent = send_sticker(protocol)
+
+    if sticker_sent:
+        logger.info(
+            "%s | Sticker sent successfully.",
+            protocol.upper(),
+        )
+    else:
+        logger.warning(
+            "%s | Sticker delivery failed. Continuing with messages.",
+            protocol.upper(),
+        )
+
     sent_configs = 0
 
     for index, batch in enumerate(batches, start=1):
@@ -299,7 +369,7 @@ def publish_protocol(protocol):
             logger.error("%s", error)
             return sent_configs, True
 
-        if not send_message(message):
+        if not send_message(message, protocol):
             logger.error(
                 "%s | Publishing stopped at message %s/%s.",
                 protocol.upper(),
@@ -339,6 +409,7 @@ def main():
     logger.info("========== ARISTA TELEGRAM PUBLISHER ==========")
     logger.info("Output directory: %s", OUTPUT_DIR)
     logger.info("Configs per message: %s", CONFIGS_PER_MESSAGE)
+    logger.info("Maximum retries: %s", MAX_RETRIES)
 
     total_sent = 0
     failed = []

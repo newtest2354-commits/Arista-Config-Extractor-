@@ -159,11 +159,13 @@ ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0
 ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.14.94:5555#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AF%F0%9F%87%B5
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@198.244.201.129:19999#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AC%F0%9F%87%A7
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp5U0drR2hyMnNLSFY@23.162.152.245:443#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%B7
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo0YTJyZml4b3BoZGpmZmE4S1ZBNEFh@193.29.139.234:8080#🇳🇱 The Netherlands 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo2YmZJRW84WnlKeWNEUnhI@52.236.66.41:443#🇮🇪 Ireland 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTowbEZsc0ZzU01MTGdVbkRq@20.164.41.33:443#🇿🇦 South Africa 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNToyYnVlRFJ2TTBUdlk3dHRaQ0d5OUFC@152.53.106.143:2342#🇳🇱 The Netherlands 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp5U0drR2hyMnNLSFY@23.162.152.245:443#🇫🇷 France 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp5U0drR2hyMnNLSFY@leviko-fr9023.shopingggg.ir:443#🇫🇷 France 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpCTkR0VTkxeDhlT2dleEg5Zm5rV0FBPT0@62.60.217.179:5201#🇩🇪 Germany 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpEWlJ5NFEzUUgwalVHZktGbDJqRENa@138.197.89.234:28960#🇺🇸 United States 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpGREtRa0tvVVF3a2NtNFY0eXNQTEw4OTRaVmV2WnVqc0JTdzhpVHp5UnBkbmdjODZGTU5iV0gxOGtueHFnVUpmUkNUWU1WWlNTdXRUWVlLVHpqZ2Z4dHRtTGlBQ3R0Qnk@184.174.69.147:48048#🇺🇸 United States 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpRQ1hEeHVEbFRUTUQ3anRnSFVqSW9q@193.29.139.168:8080#🇳🇱 The Netherlands 🍓 @xixv2ray
@@ -173,8 +175,8 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpTV0JKMmVPQ3JMSmtBQUE@leviko-de7001.shopinggg
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpYZDRHOXhuN0FnVDg4bXNDWUM5TVpmYXZNVXFkM2RXRk5BdnN3aTZLZmFEOVljZXhwdE1iUG40Y1NFQ0VNekRndkFNb21BV0pIeXdlcUplcjk5c3NNVllHSDZUSzhrNGM@216.172.144.199:40643#🇺🇸 United States 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpYc3k4T3g0eU9WM3hMbHB4dGp6czNY@102.133.165.160:16233#🇿🇦 South Africa 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpiZWw3dnhjbzZlNzQyazl5@15.235.121.109:8080#🇨🇦 Canada 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTplRGZON1NPRFFjZUlPbUlBYnRKSnRL@198.98.53.130:443#🇺🇸 United States 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpmdWNrZnVja3hqcGdmdw@ipv4.ap-northeast-1.aws.proxy.moslb.com:8087#🇯🇵 Japan 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTppUlFtSWtzd0ZvNU1mMUljcURIZUwzZ3lCMFpZTDQ5Zg@82.152.132.211:8044#🇷🇴 Romania 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@193.29.139.198:8080#🇳🇱 The Netherlands 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@193.29.139.223:8080#🇳🇱 The Netherlands 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.176:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.179:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
@@ -184,7 +186,6 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.185:8
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.186:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.190:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.191:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.193:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.194:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.195:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.198:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
@@ -197,12 +198,11 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.204:8
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.205:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.206:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.207:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.210:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.211:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.212:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.213:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.214:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.215:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.216:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.217:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.218:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.219:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.220:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
@@ -222,33 +222,29 @@ ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@82.38.31.49:80
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@82.38.31.61:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@82.38.31.62:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@82.38.31.66:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://YWVzLTEyOC1nY206QndscWg3R2NGQg@168.138.205.100:53758#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTEyOC1nY206QndscWg3R2NGQg@jpa.123069.xyz:53758#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTEyOC1nY206c2hhZG93c29ja3M@141.98.101.182:443#🇬🇧 United Kingdom 🍓 @xixv2ray
 ss://YWVzLTEyOC1nY206c2hhZG93c29ja3M@173.244.56.9:443#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206M2VPRmVOc3NkZTdQWVlNdg@84.247.155.196:443#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.0.207:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.17.125:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.18.249:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.24.29:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.41.139:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.49.154:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@47.91.15.111:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.40.243:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@47.91.15.175:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@47.91.16.50:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@8.209.196.11:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@8.209.221.90:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@8.209.236.2:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.209.245.25:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.211.132.94:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.15.55:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.16.102:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.18.139:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.19.169:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.7.10:6666#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.7.248:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.7.48:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.18.173:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.18.189:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.8.185:5555#🇯🇵 Japan 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206Rm9PaUdsa0FBOXlQRUdQ@15.204.246.132:7307#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206Rm9PaUdsa0FBOXlQRUdQ@leviko-us3111.shopingggg.ir:7307#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206TmVrb0NsYXVkZUtvcmVhbjIwMjYh@203.236.144.48:8388#🇰🇷 South Korea 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206UmV4bkJnVTdFVjVBRHhH@213.202.208.199:7001#🇩🇪 Germany 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206UmV4bkJnVTdFVjVBRHhH@172.105.39.124:7002#🇮🇳 India 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206WTZSOXBBdHZ4eHptR0M@15.204.246.107:8888#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@185.215.132.18:19999#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@149.40.57.135:19999#🇺🇸 United States 🍓 @xixv2ray
@@ -277,11 +273,11 @@ ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@45.86.51.18:19999#🇨🇿 Czechia 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@79.127.184.75:19999#🇨🇭 Switzerland 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@leviko-ch2524.shopingggg.ir:19999#🇨🇭 Switzerland 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206Y2RCSURWNDJEQ3duZklO@51.79.64.198:8119#🇨🇦 Canada 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206ZmFCQW9ENTRrODdVSkc3@15.204.247.124:2375#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@15.204.233.41:8882#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@15.204.246.108:8881#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@51.222.136.236:8882#🇨🇦 Canada 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@51.79.49.116:8882#🇨🇦 Canada 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206a0RXdlhZWm9UQmNHa0M0@leviko-us2201.shopingggg.ir:8882#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206aXR6dnBuQDMyMQ@135.148.42.13:8388#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206aXR6dnBuQDMyMQ@136.148.77.250:8388#🇬🇧 United Kingdom 🍓 @xixv2ray
@@ -290,22 +286,6 @@ ss://YWVzLTI1Ni1nY206aXR6dnBuQDMyMQ@184.107.106.77:8388#🇨🇦 Canada 🍓 @xi
 ss://YWVzLTI1Ni1nY206aXR6dnBuQDMyMQ@192.99.151.230:8388#🇨🇦 Canada 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206aXR6dnBuQDMyMQ@40.160.86.43:8388#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206bEdxczk1UWtGSG8yTlY@15.204.246.111:5498#🇺🇸 United States 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206cEtFVzhKUEJ5VFZUTHRN@15.204.247.206:4444#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206cEtFVzhKUEJ5VFZUTHRN@15.204.247.244:4444#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206dFFFQUE3Ny1reDBjaXFoLTNsdV9wSWxE@138.201.189.65:1080#🇩🇪 Germany 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206ekROVmVkUkZQUWV4Rzl2@51.222.12.127:445#🇨🇦 Canada 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo0YTJyZml4b3BoZGpmZmE4S1ZBNEFh@193.29.139.234:8080#🇳🇱 The Netherlands 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpCTkR0VTkxeDhlT2dleEg5Zm5rV0FBPT0@62.60.217.179:5201#🇩🇪 Germany 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTppUlFtSWtzd0ZvNU1mMUljcURIZUwzZ3lCMFpZTDQ5Zg@82.152.132.211:8044#🇷🇴 Romania 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@193.29.139.198:8080#🇳🇱 The Netherlands 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.210:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.211:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://YWVzLTEyOC1nY206c2hhZG93c29ja3M@141.98.101.182:443#🇬🇧 United Kingdom 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.40.243:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@47.91.16.50:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.211.132.94:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.16.102:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.18.173:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.18.189:5555#🇯🇵 Japan 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206UmV4bkJnVTdFVjVBRHhH@172.105.39.124:7002#🇮🇳 India 🍓 @xixv2ray
-ss://YWVzLTI1Ni1nY206Y2RCSURWNDJEQ3duZklO@51.79.64.198:8119#🇨🇦 Canada 🍓 @xixv2ray

@@ -271,3 +271,29 @@ ss://YWVzLTI1Ni1nY206bEdxczk1UWtGSG8yTlY@15.204.246.111:5498#🇺🇸 United Sta
 ss://YWVzLTI1Ni1nY206cEtFVzhKUEJ5VFZUTHRN@15.204.247.206:4444#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206cEtFVzhKUEJ5VFZUTHRN@15.204.247.244:4444#🇺🇸 United States 🍓 @xixv2ray
 ss://YWVzLTI1Ni1nY206ekROVmVkUkZQUWV4Rzl2@51.222.12.127:445#🇨🇦 Canada 🍓 @xixv2ray
+ss://MjAyMi1ibGFrZTMtYWVzLTI1Ni1nY206eHNKMVA2U1RHS2ZJTVFlRVl4Vjduei84OS80VUFSSXVsR0s4Z3BKNU9uVT06MGl2NGo3RWRQeTgwRVBETlRIMXBoSEVyN25GR0EzQ2l1dzJkaTErRlVSdz0@credit.last-man-app.tokenized.name:21655#🇺🇸 United States 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTo2eXpjR3hMYWx4MFQ@108.181.88.2:443#🇺🇸 United States 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTp4a0dnWWNjVEo4bmd3TkFn@40.112.65.152:443#🇮🇪 Ireland 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpmdWNrZnVja3hqcGdmdw@54.64.16.147:8087#🇯🇵 Japan 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@82.38.31.216:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTprMWRCT21PQjRvcWk3VW1wMzdhMWJR@leviko-nl9195.shopingggg.ir:8080#🇬🇧 United Kingdom 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpuY0lrdWJtb0RHc2xBQQ@leviko-ch0902.shopingggg.ir:443#🇨🇦 Canada 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpvWklvQTY5UTh5aGNRVjhrYTNQYTNB@leviko-nl2957.shopingggg.ir:443#🇬🇧 United Kingdom 🍓 @xixv2ray
+ss://Y2hhY2hhMjAtaWV0Zi1wb2x5MTMwNTpxSXRHOFN1ZVlRY1A@108.181.121.170:443#🇪🇸 Spain 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@47.245.32.129:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.40.243:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@47.74.9.21:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.209.221.183:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.209.249.205:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.209.253.213:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.211.131.30:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.17.52:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.17.86:6666#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.18.139:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.4.146:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206MTIzNDU2@8.216.9.42:5555#🇯🇵 Japan 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206UmV4bkJnVTdFVjVBRHhH@172.105.39.124:7002#🇮🇳 India 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206WTZSOXBBdHZ4eHptR0M@213.202.208.199:5000#🇩🇪 Germany 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@leviko-at4270.shopingggg.ir:19999#🇬🇧 United Kingdom 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@leviko-de8824.shopingggg.ir:19999#🇩🇪 Germany 🍓 @xixv2ray
+ss://YWVzLTI1Ni1nY206WlJwZ2FCZUd4dEVOSVhndmhwa1pCS3o5R25XUlMyZFljeDlPK2EyaXdOND0@leviko-fr0994.shopingggg.ir:19999#🇺🇸 United States 🍓 @xixv2ray

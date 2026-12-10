@@ -28,37 +28,37 @@ PROTOCOLS = {
         "title": "🔹 VLESS",
         "hashtag": "#VLESS #AristaPanel",
         "scheme": "vless",
-        "sticker": "CAACAgQAAxkBAAFY8ZJrF49zsxxXU18VI5T74-lAlS7qygACxR4AAiJXwFD-mCqmGIjGtj0E",
+        "sticker": "CAACAgQAAxkBAAFZC4RrGkECva38p1c0naob8NO0aoZW3AAChiAAAkyX0VAg38tQW4QVgD0E",
     },
     "vmess": {
         "title": "🔷 VMESS",
         "hashtag": "#VMESS #AristaPanel",
         "scheme": "vmess",
-        "sticker": "CAACAgQAAxkBAAFY8ZRrF5AFkBtL3ZasNrneTW88dVqywQACyTUAAik0wFB7HD2dscg-Kz0E",
+        "sticker": "CAACAgQAAxkBAAFZC4ZrGkFHkYqDh69gmlDuZbemFczdAgACeSIAArT40FAXSOIXwV6B4T0E",
     },
     "trojan": {
         "title": "🟠 TROJAN",
         "hashtag": "#TROJAN #AristaPanel",
         "scheme": "trojan",
-        "sticker": "CAACAgQAAxkBAAFY8ZhrF5BrifdrNymaSKjBbjt_vmPdWgAC5SEAAq6JwFCmmUGpjkloNj0E",
+        "sticker": "CAACAgQAAxkBAAFZC4prGkFwERrD99cFLI64yVQR9fT5QwAC7SEAAvfj0VCo9ALrAtwkhD0E",
     },
     "shadowsocks": {
         "title": "🟣 SHADOWSOCKS",
         "hashtag": "#Shadowsocks #AristaPanel",
         "scheme": "ss",
-        "sticker": "CAACAgQAAxkBAAFY8ZxrF5C794Fjn8Y3kQpT5ShfuajJfwACYyUAAt_VwFD-xYxCBwuz_z0E",
+        "sticker": "CAACAgQAAxkBAAFZC4xrGkGOERM4JhI4t3gg1E0ofgWdawACMiUAApIu0VDrKn9rHuYYvT0E",
     },
     "hysteria": {
         "title": "⚡ HYSTERIA",
         "hashtag": "#Hysteria #AristaPanel",
         "scheme": "hysteria",
-        "sticker": "CAACAgQAAxkBAAFY8aJrF5DxdiB_zmOMmpEkR5QIKPyN-wACYSkAAiDUwFA8JUEP1scZRj0E",
+        "sticker": "CAACAgQAAxkBAAFZC45rGkGsH1OBtaFTJtKZ5W3B-ah79AACbyIAAlGN0FBewHyMW7e-xj0E",
     },
     "hysteria2": {
         "title": "🚀 HYSTERIA2",
         "hashtag": "#Hysteria2 #AristaPanel",
         "scheme": "hysteria2",
-        "sticker": "CAACAgQAAxkBAAFY8alrF5Etgsy8zw6u2A8XVeVJgKHiKwACSyIAApNKuFADL_H8kuHx1z0E",
+        "sticker": "CAACAgQAAxkBAAFZC5JrGkHL0YUpuq1G9WBurfhxlSPlCQAChSQAArRM0FBr9prur5wCbz0E",
     },
 }
 

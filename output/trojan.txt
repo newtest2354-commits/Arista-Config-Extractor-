@@ -1,4 +1,3 @@
-trojan://f808e7f9-ec34-43df-8ef1-e6945a0cd61a@188.114.97.0:2096?path=%2Ffiles%2Freadme%2Fproxyip%3D188.166.27.250%3Fed%3D2560&security=tls&alpn=http%2F1.1&insecure=0&host=x-ui.proton13851377.workers.dev&fp=firefox&type=ws&allowInsecure=0&sni=x-ui.proton13851377.workers.dev#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@leviko-sg7036.shopingggg.ir:20003?security=tls&insecure=0&type=tcp&allowInsecure=0&sni=hk.catxstar.com#🇸🇬 Singapore 🍓 @xixv2ray
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com#🇺🇸 United States 🍓 @xixv2ray
 trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com&path=/#🇺🇸 United States 🍓 @xixv2ray

@@ -19,6 +19,7 @@ hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.190:13337?security=
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?security=tls&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@uk-tube-01.stre4m.net:13337?security=tls&alpn=h3&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.57:13337?security=tls&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
+hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?security=tls&path=%2f#🇵🇱 Poland 🍓 @xixv2ray
 hysteria2://083417772bc618cd61f0cca23dd91680@167.179.34.31:55443?insecure=1&sni=gorbachev-new-th.kvnfreetest.uk#🇬🇧 United Kingdom 🍓 @xixv2ray
 hysteria2://2691cbe7c20cced8b0aeb12c812d09077e5b3eec7669fb8f@144.31.148.87:443?insecure=1&sni=replay.wwwinternetvideo.click#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://2691cbe7c20cced8b0aeb12c812d09077e5b3eec7669fb8f@replay.wwwinternetvideo.click:443?insecure=1&sni=replay.wwwinternetvideo.click#🇺🇸 United States 🍓 @xixv2ray
@@ -28,8 +29,13 @@ hysteria2://6f7a8009ecf6a12e10d03f9d88493c89@167.179.34.13:55443?insecure=1&sni=
 hysteria2://8674df07-56b3-43ea-b687-aef2b1a20137@31.76.22.210:443?insecure=1&sni=crt.ultimagamest.com#🇬🇧 United Kingdom 🍓 @xixv2ray
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.146:13337?insecure=1&sni=off#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.163:13337?sni=mother-earth.fyi#🇺🇸 United States 🍓 @xixv2ray
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?sni=mother-earth.fyi#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.222:13337?sni=mother-earth.fyi#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.38:13337?sni=mother-earth.fyi#🇺🇸 United States 🍓 @xixv2ray
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.82:13337?insecure=1&sni=127.0.0.1#🇺🇸 United States 🍓 @xixv2ray
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@uk-tube-01.stre4m.net:13337?insecure=1&sni=127.0.0.1#🇺🇸 United States 🍓 @xixv2ray
+hysteria2://96c05d38-f509-4968-8970-4a11918983ec@pl.alderfield.apruxdomain.xyz:443?sni=pl.alderfield.apruxdomain.xyz&security=tls#🇬🇧 United Kingdom 🍓 @xixv2ray
+hysteria2://96c05d38-f509-4968-8970-4a11918983ec@se-reserv.alderfield.apruxdomain.xyz:443?security=tls&alpn=h3&insecure=0&sni=se-reserv.alderfield.apruxdomain.xyz#🇬🇧 United Kingdom 🍓 @xixv2ray
 hysteria2://BPvdjudCGodsF67hRP3xgBYvcKp48coTsh6ANydLhQs=@fin14qr.wwwinternetvideo.click:443?insecure=1&sni=fin14qr.wwwinternetvideo.click#🇮🇪 Ireland 🍓 @xixv2ray
 hysteria2://BWAFlp8g53@72.56.102.31:443?insecure=1#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://BWAFlp8g53@hys28.wba-pn.ru:443?insecure=1#🍓 @xixv2ray
@@ -65,6 +71,7 @@ hysteria2://YutbgyXL1mGaSlBXDoEucWvYbrDCINgUcQ6R6_At5Pjr2xCc@go.wwwinternetvideo
 hysteria2://YutbgyXL1mGaSlBXDoEucWvYbrDCINgUcQ6R6_At5Pjr2xCc@go2.wwwinternetvideo.click:443?insecure=1&sni=admin.wwwinternetvideo.click#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://bce6c821-200d-421f-bf3d-7159e5246ea0@155.248.209.237:33333?insecure=1&sni=155.248.209.237#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://bce6c821-200d-421f-bf3d-7159e5246ea0@hy2.123266.xyz:33333?sni=hy2.123266.xyz#🇺🇸 United States 🍓 @xixv2ray
+hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@dc1.evilnet.lat:443?headerType=none&encryption=none&sni=dc1.evilnet.lat#🇦🇪 United Arab Emirates 🍓 @xixv2ray
 hysteria2://dongtaiwang.com@142.249.37.90:44356?sni=hy2.561891.xyz#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&sni=www.microsoft.com#🇫🇷 France 🍓 @xixv2ray
 hysteria2://dongtaiwang.com@2001:bc8:32d7:17b::10:22000?insecure=1&sni=www.microsoft.com#🍓 @xixv2ray
@@ -103,10 +110,3 @@ hysteria2://umnDU7jgFYUjpVjVM2sW9HL0rRYLJNgzVwRu2HzWEhyZKkRx@hold.wwwinternetvid
 hysteria2://wrSuBorIlf@72.56.116.57:443?insecure=1&sni=hys9.wba-pn.ru#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://wrSuBorIlf@hys9.wba-pn.ru:443?insecure=1#🍓 @xixv2ray
 hysteria2://zhangyang@130.61.50.75:6443?insecure=1&sni=130.61.50.75#🇩🇪 Germany 🍓 @xixv2ray
-hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?security=tls&path=%2f#🇵🇱 Poland 🍓 @xixv2ray
-hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.213:13337?sni=mother-earth.fyi#🇺🇸 United States 🍓 @xixv2ray
-hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.82:13337?insecure=1&sni=127.0.0.1#🇺🇸 United States 🍓 @xixv2ray
-hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@uk-tube-01.stre4m.net:13337?insecure=1&sni=127.0.0.1#🇺🇸 United States 🍓 @xixv2ray
-hysteria2://96c05d38-f509-4968-8970-4a11918983ec@pl.alderfield.apruxdomain.xyz:443?sni=pl.alderfield.apruxdomain.xyz&security=tls#🇬🇧 United Kingdom 🍓 @xixv2ray
-hysteria2://96c05d38-f509-4968-8970-4a11918983ec@se-reserv.alderfield.apruxdomain.xyz:443?security=tls&alpn=h3&insecure=0&sni=se-reserv.alderfield.apruxdomain.xyz#🇬🇧 United Kingdom 🍓 @xixv2ray
-hysteria2://cf4bb54a-7b88-4edf-962b-8068c7ecfffa@dc1.evilnet.lat:443?headerType=none&encryption=none&sni=dc1.evilnet.lat#🇦🇪 United Arab Emirates 🍓 @xixv2ray

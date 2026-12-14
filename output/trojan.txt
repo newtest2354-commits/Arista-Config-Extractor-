@@ -1,3 +1,5 @@
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.143:443?mode=auto&pcs=cd6e838b9bfe31cab8b3d5c858b0d6223fe84ece236c1fdb281be93c302e1e6e&path=%2F&security=tls&insecure=0&host=109hzdgypyx2.global.ssl.fastly.net&type=xhttp&allowInsecure=0&sni=office.net#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
+trojan://PZ21Lf0lOv43ISp3wWtpOg@90.98.22.223:443?mode=auto&pcs=cd6e838b9bfe31cab8b3d5c858b0d6223fe84ece236c1fdb281be93c302e1e6e&path=%2F&security=tls&insecure=0&host=8ffnoqoxjjfr.global.ssl.fastly.net&fp=chrome&type=xhttp&allowInsecure=0&sni=office.net#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
 trojan://UX82473651@185.14.47.138:443?type=tcp&security=tls&sni=peaceful-lamprey.otter826.click&allowInsecure=1#🇭🇰 Hong Kong 🍓 @xixv2ray
 trojan://UX82473651@45.135.228.80:443?sni=faithful-lemming.otter826.click#🇸🇬 Singapore 🍓 @xixv2ray
 trojan://UX82473651@glad-mallard.otter826.click:443?mux=1&allowInsecure=1&sni=glad-mallard.otter826.click#🇦🇺 Australia 🍓 @xixv2ray

@@ -1,4 +1,14 @@
-hysteria2://9ebeee3c-d294-4bef-9592-362bad1f6d71@31.77.248.102:8443?security=tls&insecure=0&sni=fi.casaiberica.xyz#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%AE
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.38:13337?security=tls&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
+hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?security=tls&insecure=0&sni=171.22.183.158#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B5%F0%9F%87%B1
+hysteria2://77998cc6-8a4d-4251-b974-ebff48a84c4d@46.8.210.117:14231?security=tls&insecure=0&sni=work.sywl2live.us#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B7%F0%9F%87%BA
+hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@171.22.183.158:42848?security=tls&insecure=0&sni=171.22.183.158#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B3%F0%9F%87%B1
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.222:13337?security=tls&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
+hysteria2://dca14e9f-0501-4b65-b740-b801c09fd80c@168.138.161.153:16435?security=tls&insecure=0&sni=zaobasg.890718.xyz#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B8%F0%9F%87%AC
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.57:13337?security=tls&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
+hysteria2://7FAvVWumTI1Uzoc-eRgqgBYpuKUfHbeS@45.67.136.51:27002?security=tls&obfs=salamander&obfs-password=DvfLil8590A18A4I2pf0_wpU&insecure=0&sni=udp.happ-zeissvpn.online#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B3%F0%9F%87%B1
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.163:13337?security=tls&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
+hysteria2://900c8c92-1979-4c7c-8f2f-63e87d53d8fe@128.254.186.113:13337?security=tls&insecure=0&sni=mother-earth.fyi#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%AA
+hysteria2://7FAvVWumTI1Uzoc-eRgqgBYpuKUfHbeS@45.67.136.51:27004?security=tls&obfs=salamander&obfs-password=DvfLil8590A18A4I2pf0_wpU&insecure=0&sni=udp.happ-zeissvpn.online#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B3%F0%9F%87%B1
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@171.22.183.158:42848?sni=171.22.183.158&path=%2f#🇳🇱 The Netherlands 🍓 @xixv2ray
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?sni=171.22.183.158&path=%2f&allow_insecure=1#🇵🇱 Poland 🍓 @xixv2ray
 hysteria2://083417772bc618cd61f0cca23dd91680@167.179.34.31:55443?insecure=1&sni=gorbachev-new-th.kvnfreetest.uk#🇬🇧 United Kingdom 🍓 @xixv2ray
@@ -132,3 +142,8 @@ hysteria2://usqmqUKJFIlCmvkCNSY64L3k@8.209.247.109:443?sni=bing.com&path=%2f&all
 hysteria2://wrSuBorIlf@72.56.116.57:443?insecure=1&sni=hys9.wba-pn.ru#🇺🇸 United States 🍓 @xixv2ray
 hysteria2://wrSuBorIlf@hys9.wba-pn.ru:443?insecure=1#🍓 @xixv2ray
 hysteria2://zhangyang@130.61.50.75:6443?insecure=1&sni=130.61.50.75#🇩🇪 Germany 🍓 @xixv2ray
+hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@103.115.109.49:443?insecure=1&sni=https%3A%2F%2Ft.me%2Foneclickvpnkeys#🇹🇼 Taiwan 🍓 @xixv2ray
+hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@202.146.222.29:443?insecure=1&sni=202.146.222.29#🇭🇰 Hong Kong 🍓 @xixv2ray
+hysteria2://H7mP2xY9kJ4nQ8wR5tF6vB3z@vpn-tw-002.fastervpn.world:443?insecure=1&sni=127.0.0.1#🇹🇼 Taiwan 🍓 @xixv2ray
+hysteria2://dongtaiwang.com@62.210.124.146:22000?insecure=1&sni=www.microsoft.com#🇫🇷 France 🍓 @xixv2ray
+hysteria2://ff7af332-575f-4078-b4cc-0c6945a90fa6@66.90.116.144:443?alpn=h3&sni=app.streamru30.net#🇸🇬 Singapore 🍓 @xixv2ray

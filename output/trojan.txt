@@ -12,3 +12,8 @@ trojan://UX82473651@inviting-serval.otter826.click:443?mux=1&allowInsecure=1&sni
 trojan://UX82473651@liked-doe.otter826.click:443?mux=1&allowInsecure=1&sni=liked-doe.otter826.click#🇦🇺 Australia 🍓 @xixv2ray
 trojan://UX82473651@logical-kodiak.otter826.click:443?mux=1&allowInsecure=1&sni=logical-kodiak.otter826.click#🇯🇵 Japan 🍓 @xixv2ray
 trojan://UX82473651@peaceful-lamprey.otter826.click:443?allowInsecure=1&sni=peaceful-lamprey.otter826.click#🇭🇰 Hong Kong 🍓 @xixv2ray
+trojan://UX82473651@logical-kodiak.otter826.click:443?allowInsecure=1#🇯🇵 Japan 🍓 @xixv2ray
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@144.48.80.235:20003?type=tcp&security=tls&sni=hk.catxstar.com#🇯🇵 Japan 🍓 @xixv2ray
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@217.217.222.230:20003?sni=hk.catxstar.com&type=tcp#🇩🇪 Germany 🍓 @xixv2ray
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&insecure=0&host=/?Telegram---PLANB_NET---PLANB_NET---PLANB_NET---PLANB_NET&headerType=none&type=tcp&allowInsecure=0&sni=hk.catxstar.com#🇺🇸 United States 🍓 @xixv2ray
+trojan://ca71cf46-cebd-42f1-8c1f-42f60dac6246@sclass-c2.catcat321.com:20003?security=tls&sni=hk.catxstar.com#🇺🇸 United States 🍓 @xixv2ray

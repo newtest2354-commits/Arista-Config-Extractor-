@@ -1,4 +1,2 @@
-hysteria2://a4c774e7-eb99-4f88-bad8-7130fe2edacc@46.8.210.117:14231?security=tls&insecure=0&sni=work.sywl2live.us#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B7%F0%9F%87%BA
-hysteria2://1798449136%3A4d35323b-a292-4fc3-b61d-2d9dc5b51cfe%3AeegxCTkvj8Go8eBjADsyWdKtLR37V7rjCujzjESokc0@84.38.185.57:36117?security=tls&obfs=salamander&obfs-password=fbc3a41c559ee748addc954c9528734684c2235f486fed5d&insecure=0&sni=us3.lumacache.com#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B7%F0%9F%87%BA
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@91.211.27.231:42848?security=tls&insecure=0&sni=171.22.183.158#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B5%F0%9F%87%B1
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@171.22.183.158:42848?security=tls&insecure=0&sni=171.22.183.158#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B3%F0%9F%87%B1

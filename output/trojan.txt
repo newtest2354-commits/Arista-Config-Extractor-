@@ -1,1 +1,2 @@
 trojan://UX82473651@45.135.228.80:443?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=faithful-lemming.otter826.click#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B8%F0%9F%87%AC
+trojan://SvCfTrojanbcdd0a945ddc@[2a06:98c1:3120::7]:443?path=%2Ftrojan-cf&security=tls&alpn=http%2F1.1&insecure=0&host=proxy.csctvawtfagent.com&type=ws&allowInsecure=0&sni=proxy.csctvawtfagent.com#Channel%20id%3A%20%40ShadowProxy66

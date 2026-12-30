@@ -1,0 +1,1 @@
+trojan://q098MnuLZRHxpKCvvqaXDHKoj-FtwrF2@bridge.cxhub.su:333?security=reality&pbk=6cYDkXctEe1jhWL0rT32HvFINZ4Al9tOingnw2nubW8&headerType=none&fp=firefox&type=tcp&sni=rw.durov.space&sid=43dcff53849b81e6#Channel%20id%3A%20%40ShadowProxy66

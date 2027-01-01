@@ -1,3 +1,0 @@
-trojan://UX82473651@45.135.228.80:443?security=tls&insecure=0&headerType=none&fp=chrome&type=tcp&allowInsecure=0&sni=faithful-lemming.otter826.click#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B8%F0%9F%87%AC
-trojan://q098MnuLZRHxpKCvvqaXDHKoj-FtwrF2@bridge.cxhub.su:333?security=reality&pbk=6cYDkXctEe1jhWL0rT32HvFINZ4Al9tOingnw2nubW8&headerType=none&fp=firefox&type=tcp&sni=rw.durov.space&sid=43dcff53849b81e6#Channel%20id%3A%20%40ShadowProxy66
-trojan://SvCfTrojanbcdd0a945ddc@proxy.csctvawtfagent.com:443?path=%2Ftrojan-cf&security=tls&insecure=0&host=proxy.csctvawtfagent.com&fp=chrome&type=ws&allowInsecure=0&sni=proxy.csctvawtfagent.com#Channel%20id%3A%20%40ShadowProxy66

@@ -5,3 +5,5 @@ hysteria2://9180a5d0c6d210deafd3@198.44.19.125:8444?security=tls&obfs=salamander
 hysteria2://2fdf0aa3-2133-471b-a20e-c1abcf3fee74@31.76.19.245:24446?security=tls&insecure=0&sni=zerovpnn.duckdns.org#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AB%F0%9F%87%AE
 hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@86.106.119.23:2443?security=tls&insecure=0&sni=gr.freeguard.org#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%A6%F0%9F%87%B9
 hysteria2://04920673-035c-410d-94e4-5b1469d3fb6f@171.22.183.158:42848?security=tls&insecure=0#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%B3%F0%9F%87%B1
+hysteria2://b652305a-0c63-4527-8cb3-0ea582076124@23.81.37.216:2443?security=tls&insecure=0&sni=wa.freeguard.org#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%AC%F0%9F%87%A7
+hysteria2://2fdf0aa3-2133-471b-a20e-c1abcf3fee74@fi21.h1cloud.net:25268?security=tls&insecure=1&pinSHA256=ed781091890c296920f32143ece9398fdd6388d353fc1db469bd1ad0f5a5446b&sni=5da348t.fi21.h1clayd.shop#Channel%20id%3A%20%40ShadowProxy66

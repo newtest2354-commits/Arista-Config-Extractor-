@@ -1,1 +1,2 @@
 trojan://dc59711e-f5c9-4c4f-a5e7-502a0c785561@216.167.38.175:443?security=tls&insecure=0&headerType=none&type=tcp&allowInsecure=0&sni=216-167-38-175.sslip.io#Channel%20id%3A%20%40ShadowProxy66%20%F0%9F%87%BA%F0%9F%87%B8
+trojan://mitivpn@cdn.deep-seek.website:443?path=%2F31642%2Fmitivpn&security=tls&alpn=h3%2Ch2%2Chttp%2F1.1&insecure=0&host=www.clouds.lifestyle&fp=chrome&type=ws&allowInsecure=0&sni=www.clouds.lifestyle#Channel%20id%3A%20%40ShadowProxy66
